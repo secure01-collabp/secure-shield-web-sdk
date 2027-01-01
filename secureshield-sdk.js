@@ -77,7 +77,7 @@ const S={
     const a=Number(am)||0,p=(pa||"").toLowerCase();
     if(/(refund|kyc|lottery|prize|custom|reward|support|help)/.test(p)){this.triggerSiren();return{level:"HIGH_RISK",message:"&#128680; DANGER: Payee ID matches known scam pattern!"};}
     if(a>=this.config.alertThreshold){return{level:"THRESHOLD_WARNING",message:`âš ï¸ High-Value Alert: Payment of â‚¹${a} exceeds â‚¹${this.config.alertThreshold}. Verify recipient before PIN.`};}
-    return{level:"SAFE",message:"âœ… Pre-Payment Security Check Passed."};
+    return{level:"SAFE",message:"&#9989; Pre-Payment Security Check Passed."};
   },
   _links:function(){document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||!a.href||/\/(index|about|privacy|terms|security|refund|contact)\.html$/i.test(a.href)||a.hostname===location.hostname)return;const r=this.evaluateUrl(a.href);if(!r.safe){e.preventDefault();this.lockSystem(r.reason);}},true);},
   _screen:function(){if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){const o=navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getDisplayMedia=(...ar)=>{this.lockSystem("Unauthorized Screen Sharing During Banking Session");return o(...ar);};}}
