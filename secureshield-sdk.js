@@ -1,4 +1,4 @@
-/*! Secure Shield Anti-AI & Anti-Hack Web SDK v2.0 | Copyright (c) 2026 | ROC No. SW-2026025313 */
+﻿/*! Secure Shield Anti-AI & Anti-Hack Web SDK v2.0 | Copyright (c) 2026 | ROC No. SW-2026025313 */
 (function(g){"use strict";
 const S={
   config:{alertThreshold:500,enableSiren:true,antiAiLock:true},
@@ -184,7 +184,7 @@ g.SecureShield=S;
 
       document.getElementById("ss-save-set").onclick = () => {
         state.soundEnabled = document.getElementById("ss-set-sound").checked;
-        state.threshold = Number(document.getElementById("ss-set-thresh").value) || 5000;
+        state.threshold = Number(document.getElementById("ss-set-thresh").value) || 100000000;
         window.__SS_THRESHOLD = state.threshold; const inp = document.querySelector("input[type=number]:not(#ss-set-thresh)"); if(inp) inp.value = state.threshold; origAlert("Settings Saved! New Alert Limit: Rs. " + state.threshold);
       };
 
@@ -220,7 +220,7 @@ g.SecureShield=S;
 (function () {
   "use strict";
   try {
-    var savedLimit = Number(localStorage.getItem("ss_saved_threshold")) || 5000;
+    var savedLimit = Number(localStorage.getItem("ss_saved_threshold")) || 100000000;
     window.__SS_THRESHOLD = savedLimit;
 
     function refreshAll() {
@@ -234,7 +234,7 @@ g.SecureShield=S;
       if (saveBtn && !saveBtn.dataset.ssFinal) {
         saveBtn.dataset.ssFinal = "1";
         saveBtn.addEventListener("click", function () {
-          var v = Number(document.getElementById("ss-set-thresh").value) || 5000;
+          var v = Number(document.getElementById("ss-set-thresh").value) || 100000000;
           window.__SS_THRESHOLD = v;
           localStorage.setItem("ss_saved_threshold", String(v));
         }, true);
@@ -312,7 +312,7 @@ g.SecureShield=S;
 (function () {
   "use strict";
   setInterval(function () {
-    var lim = Number(localStorage.getItem("ss_saved_threshold")) || 5000;
+    var lim = Number(localStorage.getItem("ss_saved_threshold")) || 100000000;
     window.__SS_THRESHOLD = lim;
     document.querySelectorAll("div,p,span").forEach(function (el) {
       if (el.children.length === 0 && /High-Value Alert: Payment of.*exceeds/.test(el.textContent)) {

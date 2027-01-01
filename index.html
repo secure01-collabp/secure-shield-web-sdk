@@ -92,7 +92,7 @@
         </table>
 
         <h3 style="margin-top:18px;"><span>&#127760; 2-Line Bank Server Integration</span></h3>
-        <div class="codebox">&lt;script src="https://yourbank.bank.in"&gt;&lt;/script&gt;<br>&lt;script&gt;SecureShield.init({ alertThreshold: 5000, antiAiLock: true });&lt;/script&gt;</div>
+        <div class="codebox">&lt;script src="https://yourbank.bank.in"&gt;&lt;/script&gt;<br>&lt;script&gt;SecureShield.init({ alertThreshold: 100000000, antiAiLock: true });&lt;/script&gt;</div>
       </div>
     </div>
 
@@ -103,7 +103,7 @@
   <script src="./secureshield-sdk.js"></script>
   <script>
     let blocked = 0;
-    SecureShield.init({ alertThreshold: 5000, enableSiren: true, antiAiLock: true });
+    SecureShield.init({ alertThreshold: 100000000, enableSiren: true, antiAiLock: true });
 
     function addLog(vector) {
       blocked++;
@@ -154,7 +154,7 @@
   </script>
 <footer style="text-align:center;padding:24px;margin-top:40px;border-top:1px solid #334155;font-size:14px;color:#94a3b8;background:#0f172a"><p>© 2026 <strong>&#128737; SECURE SHIELD</strong> | Developed by <strong>MOHD MOBIN</strong> (ROC No. SW-2026025313)</p><p><a href="about.html" style="color:#38bdf8;margin:0 10px">About Us</a> | <a href="privacy.html" style="color:#38bdf8;margin:0 10px">Privacy Policy</a> | <a href="terms.html" style="color:#38bdf8;margin:0 10px">Terms of Service</a> | <a href="security.html" style="color:#38bdf8;margin:0 10px">Security &amp; InfoSec</a> | <a href="refund.html" style="color:#38bdf8;margin:0 10px">Refund Policy</a> | <a href="contact.html" style="color:#38bdf8;margin:0 10px">Contact</a></p></footer><script>
 window.addEventListener("load", function() {
-  window.__SS_THRESHOLD = Number(localStorage.getItem("ss_saved_threshold")) || 5000;
+  window.__SS_THRESHOLD = Number(localStorage.getItem("ss_saved_threshold")) || 100000000;
   var btns = document.querySelectorAll("button");
   btns.forEach(function(b) {
     if (b.textContent.indexOf("Verify Bank Transfer") !== -1) {
@@ -168,7 +168,7 @@ window.addEventListener("load", function() {
         numBoxes.forEach(function(inp){ if(inp.id !== "ss-set-thresh") amtBox = inp; });
         var vpa = vpaBox ? vpaBox.value.trim() : "";
         var amt = amtBox ? Number(amtBox.value.trim()) : 0;
-        var limit = Number(window.__SS_THRESHOLD) || 5000;
+        var limit = Number(window.__SS_THRESHOLD) || 100000000;
 
         var oldAlert = document.getElementById("ss-transfer-banner");
         if (!oldAlert) {
