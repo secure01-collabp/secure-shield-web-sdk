@@ -31,7 +31,7 @@ const S={
     const ov=document.createElement("div");
     ov.id="ss-lockdown-screen";
     ov.style.cssText="position:fixed;inset:0;z-index:9999999;background:rgba(127,29,29,0.97);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:system-ui,sans-serif;";
-    ov.innerHTML=`<div style="font-size:54px;">ðŸ”’&#128680;</div>
+    ov.innerHTML=`<div style="font-size:54px;">&#128274; &#128680;</div>
       <h1 style="margin:10px 0;font-size:24px;">&#128274; &#128680;<br>SYSTEM LOCKED - HACK / AI AGENT BLOCKED</h1>
       <p style="max-width:480px;font-size:15px;color:#fecaca;"><b>Threat Detected:</b> ${reason}</p>
       <p style="max-width:460px;font-size:13px;color:#fca5a5;">All banking inputs, links, and sessions have been frozen to protect user credentials.</p>
@@ -76,7 +76,7 @@ const S={
   evaluateTransaction:function(pa,am){
     const a=Number(am)||0,p=(pa||"").toLowerCase();
     if(/(refund|kyc|lottery|prize|custom|reward|support|help)/.test(p)){this.triggerSiren();return{level:"HIGH_RISK",message:"&#128680; DANGER: Payee ID matches known scam pattern!"};}
-    if(a>=this.config.alertThreshold){return{level:"THRESHOLD_WARNING",message:`âš ï¸ High-Value Alert: Payment of â‚¹${a} exceeds â‚¹${this.config.alertThreshold}. Verify recipient before PIN.`};}
+    if(a>=this.config.alertThreshold){return{level:"THRESHOLD_WARNING",message:`\u26A0\uFE0F High-Value Alert: Payment of \u20B9${a} exceeds \u20B9${this.config.alertThreshold}. Verify recipient before PIN.`};}
     return{level:"SAFE",message:"\u2705 Pre-Payment Security Check Passed."};
   },
   _links:function(){document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a||!a.href||/\/(index|about|privacy|terms|security|refund|contact)\.html$/i.test(a.href)||a.hostname===location.hostname)return;const r=this.evaluateUrl(a.href);if(!r.safe){e.preventDefault();this.lockSystem(r.reason);}},true);},
